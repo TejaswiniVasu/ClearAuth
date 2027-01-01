@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ClearAuth</title>
+  <link rel="icon" href="data:," /><link
+    rel="agent-manifest"
+    href="./agent-manifest.json"
+  /><link rel="stylesheet" href="style.css" />
+  <script src="icons.js"></script>
+  <body>
+    <header>
+      <div class="bar line">
+        <strong class="logo"><i data-lucide="layers-3"></i>ClearAuth</strong>
+        <nav></nav>
+        <button id="ai"><i data-lucide="sparkles"></i> Ask agent</button>
+      </div>
+    </header>
+    <main>
+      <div id="workspace"></div>
+      <footer class="line">
+        <span>ClearAuth &nbsp; / &nbsp; Prior authorization sandbox</span
+        ><span id="health">Starting browser runtime…</span>
+      </footer>
+      <section class="card" id="assistant">
+        <div class="line">
+          <h2>Network assistant</h2>
+          <button id="closeAI">Back to workspace</button>
+        </div>
+        <p>
+          Local Qwen · Synthetic requests only. Ask a partner by name to
+          authorize a service code lookup.
+        </p>
+        <div class="cluster" id="suggestions"></div>
+        <div id="agent-app"></div>
+      </section>
+    </main>
+    <dialog id="modal"></dialog>
+    <output hidden></output>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

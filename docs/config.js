@@ -1,0 +1,1 @@
+export const site=0,origins=["https://tejaswinivasu.github.io/ClearAuth","https://tejaswinivasu.github.io/ClearAuth/policylens","https://tejaswinivasu.github.io/ClearAuth/pharmalink"],hosted=true

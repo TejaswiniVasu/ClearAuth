@@ -1,0 +1,42 @@
+{
+  "brand": "PolicyLens",
+  "networks": [
+    {
+      "name": "policylens",
+      "front_man": "benefits_reader",
+      "hocon": "./policylens.network.json",
+      "description": "Read versioned administrative document requirements.",
+      "sample_queries": [
+        "Read policy RX-01",
+        "List requirements RX-01"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://tejaswinivasu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_policy",
+      "list_requirements"
+    ]
+  },
+  "theme": {
+    "primary": "#3454bf"
+  }
+}

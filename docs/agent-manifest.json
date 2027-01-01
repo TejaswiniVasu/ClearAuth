@@ -1,0 +1,42 @@
+{
+  "brand": "CareDesk",
+  "networks": [
+    {
+      "name": "caredesk",
+      "front_man": "clinic_coordinator",
+      "hocon": "./caredesk.network.json",
+      "description": "Prepare synthetic prior authorization packets for staff review.",
+      "sample_queries": [
+        "Inspect packet CA-101",
+        "List gaps CA-101"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://tejaswinivasu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_packet",
+      "list_gaps"
+    ]
+  },
+  "theme": {
+    "primary": "#3454bf"
+  }
+}

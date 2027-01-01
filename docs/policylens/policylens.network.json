@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Read versioned administrative document requirements.",
+    "sample_queries": [
+      "Read policy RX-01",
+      "List requirements RX-01"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openrouter/free"
+  },
+  "max_steps": 9,
+  "link_labels": {},
+  "tools": [
+    {
+      "name": "benefits_reader",
+      "function": {
+        "description": "Read versioned administrative document requirements.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the benefits_reader. Use read-only tools for synthetic records. Never give medical advice or approve a request. Only contact a peer if explicitly requested. Only use RX codes with partners.",
+      "tools": [
+        "website_read_policy",
+        "website_list_requirements"
+      ]
+    },
+    {
+      "name": "website_read_policy",
+      "toolbox": "website_read_policy"
+    },
+    {
+      "name": "website_list_requirements",
+      "toolbox": "website_list_requirements"
+    }
+  ]
+}

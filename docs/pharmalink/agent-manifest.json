@@ -1,0 +1,42 @@
+{
+  "brand": "PharmaLink",
+  "networks": [
+    {
+      "name": "pharmalink",
+      "front_man": "inventory_reader",
+      "hocon": "./pharmalink.network.json",
+      "description": "Read simulated formulary listing and availability.",
+      "sample_queries": [
+        "Check supply RX-01",
+        "Check formulary RX-01"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://tejaswinivasu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_supply",
+      "check_formulary"
+    ]
+  },
+  "theme": {
+    "primary": "#3454bf"
+  }
+}

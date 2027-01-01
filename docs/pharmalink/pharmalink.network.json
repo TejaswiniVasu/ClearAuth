@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Read simulated formulary listing and availability.",
+    "sample_queries": [
+      "Check supply RX-01",
+      "Check formulary RX-01"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openrouter/free"
+  },
+  "max_steps": 9,
+  "link_labels": {},
+  "tools": [
+    {
+      "name": "inventory_reader",
+      "function": {
+        "description": "Read simulated formulary listing and availability.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the inventory_reader. Use read-only tools for synthetic records. Never give medical advice or approve a request. Only contact a peer if explicitly requested. Only use RX codes with partners.",
+      "tools": [
+        "website_check_supply",
+        "website_check_formulary"
+      ]
+    },
+    {
+      "name": "website_check_supply",
+      "toolbox": "website_check_supply"
+    },
+    {
+      "name": "website_check_formulary",
+      "toolbox": "website_check_formulary"
+    }
+  ]
+}
