@@ -1,5 +1,12 @@
 # ClearAuth
 
+**[CareDesk](https://tejaswinivasu.github.io/ClearAuth/) · [PolicyLens](https://tejaswinivasu.github.io/ClearAuth/policylens/) · [PharmaLink](https://tejaswinivasu.github.io/ClearAuth/pharmalink/)**
+
+Try the three pages in the same browser. Start with Mira, connect, add the visit summary and complete review. Publish version 2 in PolicyLens, then return to CareDesk. The review is invalidated. Attach the new attestation and review again. Use PharmaLink to simulate a shortage. Restore both sources after the demo.
+
+The public build uses three paths on one GitHub Pages origin. Simulated provider settings are in localStorage and persist in that browser. This is no security boundary. The no-key flow uses the runtime action bridge. Optional chat sends prompts and tool results to OpenRouter and its selected provider, with a visitor-supplied key. Do not enter private information. Build with node build.js --public. See verification for redacted Stage 1 logs. Public checks skipped real-provider calls. Local checks used Qwen. Local ports in the reports were shifted by CLEARAUTH_PORT=6160.
+
+
 Local administrative simulation for prior authorization. All service codes, people, records, inventory and policies are fictional. Never enter actual patient information. No clinical advice, decisions, real submissions, messaging or authenticated signatures. JSON exports are FHIR-inspired simulations, not validated FHIR transactions.
 
 ## Start
