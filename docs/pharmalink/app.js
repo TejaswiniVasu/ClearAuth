@@ -152,7 +152,11 @@ function hero() {
       "Track formulary exceptions and simulate a shortage.",
     ][site] +
     "</p></div>" +
-    button("tour", "Walkthrough", "circle-play") +
+    button(
+      "tour",
+      site ? "Walkthrough" : guided ? "Close tour" : "Start no-key tour",
+      "circle-play",
+    ) +
     "</div></section>"
   );
 }
@@ -310,6 +314,107 @@ function clinic() {
  <section class="card"><h2>Next step</h2><p><select id="language" aria-label="Guide language">${phrases.map(([label], i) => '<option value="' + i + '" ' + (lang === i ? "selected" : "") + ">" + label + "</option>").join("")}</select></p>${guide(lang, r.issues)} </section>
  <section class="card"><div class="line"><h2>Decision replay</h2>${tag(r.events.length)}</div><p>Review the evidence at each step.</p>${r.events.length ? button("replay", "Replay journey", "history", "full") : "<small>No events yet</small>"}</section></div>`;
 }
+let guided = false;
+import { inspector } from "./peer-inspector.js";
+const peerPanel =
+  hosted && !site
+    ? inspector("https://tejaswinivasu.github.io/ClearAuth/caredesk")
+    : null;
+function walkthrough() {
+  if (site || !guided) return "";
+  const r = state(),
+    v = r.policy?.version,
+    blocked = r.supply?.stock === 0;
+  let n = 1,
+    text = "Choose Mira Rao (CA-101) in the work queue.",
+    action = button("select:0", "Open Mira");
+  if (selected === 0) {
+    if (!r.consent) {
+      text =
+        "Review the two source lookups. Only RX-01 is needed for each request.";
+      action = button("consent", "Review & connect");
+    } else if (!v) {
+      text =
+        "Wait for both sources. If either is offline, reconnect before continuing.";
+      action = button("check", "Recheck");
+    } else if (blocked) {
+      n = 5;
+      text =
+        "Stock is unavailable. Export is blocked. Inspect the replay, then restore stock in PharmaLink and policy v1 in PolicyLens.";
+      action = button("replay", "Replay decisions");
+    } else if (!r.attached.includes("note")) {
+      n = 2;
+      text =
+        "Attach the visit summary. For a fresh demonstration, start with policy v1 and stock available.";
+      action = button("add:note", "Add visit summary");
+    } else if (v === 2 && !r.attached.includes("attestation")) {
+      n = 4;
+      text =
+        "Policy v2 requires an attestation. Any earlier review no longer applies. Attach the record and review again.";
+      action = button("add:attestation", "Add attestation");
+    } else if (!r.review) {
+      n = v === 2 ? 4 : 2;
+      text =
+        "Check the attached records against policy v" +
+        v +
+        ". Confirm staff review only when the packet is complete.";
+      action =
+        r.status === "Ready"
+          ? button("review", "Staff review")
+          : button("check", "Recheck");
+    } else if (v === 1) {
+      n = 3;
+      text =
+        "Open PolicyLens, publish v2 and return here. Recheck to see the earlier review withdrawn.";
+      action = button("check", "Recheck");
+    } else {
+      n = 5;
+      text =
+        "The reviewed v2 packet is ready. Export the simulation below, then publish a shortage in PharmaLink and recheck.";
+      action = button("check", "Recheck");
+    }
+  }
+  return (
+    '<section class="guided"><div class="line"><b>NO-KEY TOUR · ' +
+    n +
+    ' / 5</b><span aria-live="polite">' +
+    esc(r.status) +
+    (v ? " · Policy v" + v : "") +
+    '</span></div><progress max="5" value="' +
+    n +
+    '"></progress><p>' +
+    text +
+    '</p><div class="cluster">' +
+    action +
+    '<a target="_blank" rel="noopener" href="' +
+    origins[1] +
+    '/">PolicyLens ↗</a><a target="_blank" rel="noopener" href="' +
+    origins[2] +
+    '/">PharmaLink ↗</a></div><details><summary>Data sharing and review receipt</summary><p>Guided checks send the service code to both sources. Attachments and the event log stay in this tab. Optional chat can send prompts and tool results to a provider. Use fictional data only.</p><p>The SHA-256 fingerprint covers the displayed case status and source revisions. It records a snapshot, not a signature or permission to export.</p>' +
+    button("receipt", "Download receipt") +
+    '<output id="digest"></output></details></section>'
+  );
+}
+async function receipt() {
+  const r = state(),
+    snapshot = {
+      caseId: current().id,
+      status: r.status,
+      checked: r.checked ?? null,
+      policyRevision: r.policy?.revision ?? null,
+      policyVersion: r.policy?.version ?? null,
+      supplyRevision: r.supply?.revision ?? null,
+      reviewedAt: r.review ?? null,
+    };
+  const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+  const hash = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+  const out = $("#digest");
+  if (out) out.textContent = "SHA-256 · " + hash;
+  download(snapshot.caseId + "-receipt", { snapshot, sha256: hash });
+}
 function render() {
   const r = current();
   const prompts =
@@ -327,6 +432,7 @@ function render() {
     .join("");
   main.innerHTML =
     hero() +
+    walkthrough() +
     '<div class="grid"><div class="stack">' +
     queue() +
     '<div class="card"><h3>' +
@@ -338,6 +444,7 @@ function render() {
     "</div></div>" +
     (site ? partner() : clinic()) +
     "</div>";
+  if (peerPanel) main.querySelector(".hero").after(peerPanel);
   icons();
 }
 async function read(n) {
@@ -372,6 +479,10 @@ async function check(background = false) {
   const r = state();
   if (!r.consent || busy) return false;
   busy = true;
+  if (!background) {
+    main.setAttribute("aria-busy", "true");
+    main.inert = true;
+  }
   try {
     const [p, s] = await Promise.all([read(1), read(2)]);
     const result = evaluate(current(), p, s, r.attached);
@@ -429,6 +540,10 @@ async function check(background = false) {
     return false;
   } finally {
     busy = false;
+    if (!background) {
+      main.removeAttribute("aria-busy");
+      main.inert = false;
+    }
   }
 }
 function replay() {
@@ -472,6 +587,12 @@ async function act(a, k) {
     field.value = k;
     field.dispatchEvent(new Event("input", { bubbles: true }));
     field.focus();
+    return;
+  }
+  if (a === "receipt" && !site) return receipt();
+  if (a === "tour" && !site) {
+    guided = !guided;
+    render();
     return;
   }
   if (a === "tour")

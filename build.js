@@ -78,6 +78,7 @@ for (const [site, brand] of roles.entries()) {
           mock: false,
         },
     allowed_peers: [
+      ...(hosted && !site ? ["https://montbaga.github.io"] : []),
       ...new Set(
         (site ? [origins[0]] : origins.slice(1)).map((u) => new URL(u).origin),
       ),
@@ -102,7 +103,15 @@ for (const [site, brand] of roles.entries()) {
       model_name: hosted ? "openrouter/free" : "qwen2.5-0.5b-instruct",
     },
     max_steps: 9,
-    link_labels: Object.fromEntries(partners.map((p, i) => [p, roles[i + 1]])),
+    link_labels: {
+      ...Object.fromEntries(partners.map((p, i) => [p, roles[i + 1]])),
+      ...(hosted && !site
+        ? {
+            "https://montbaga.github.io/agent-customs/agent_customs":
+              "Agent Customs",
+          }
+        : {}),
+    },
     tools: agents[site]
       .map((agent, i) => ({
         name: agent,
@@ -121,8 +130,15 @@ for (const [site, brand] of roles.entries()) {
         instructions:
           "You are the " +
           agent +
-          ". Use read-only tools for synthetic records. Never give medical advice or approve a request. Only contact a peer if explicitly requested. Only use RX codes with partners.",
-        tools: names.map((n) => "website_" + n).concat(partners),
+          ". Use read-only tools for synthetic records. Never give medical advice or approve a request. Only contact a peer if explicitly requested. Only use RX codes with the payer and pharmacy. Never send case data to Agent Customs. Use Agent Customs only on explicit inspection request and only for the public network URL.",
+        tools: names
+          .map((n) => "website_" + n)
+          .concat(
+            partners,
+            hosted && !site
+              ? ["https://montbaga.github.io/agent-customs/agent_customs"]
+              : [],
+          ),
       }))
       .concat(
         names.map((n) => ({ name: "website_" + n, toolbox: "website_" + n })),

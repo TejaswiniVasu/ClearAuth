@@ -23,3 +23,16 @@ Stop the launcher before npm run smoke. npm test runs rule tests. npm run smoke 
 
 ## Dependencies
 Cognizant agentic-web browser runtime and bridge from https://github.com/cognizant-ai-labs/agentic-web/tree/c1083748806d7c1d84fea06e85142630c39f73cb/examples/guesthouse_agentified with license in vendor/runtime. The local adapter and build scaffolding are adapted from ExceptionOS. Manrope and Lucide licenses accompany generated files. Qwen2.5 0.5B Instruct GGUF runs via node-llama-cpp. No weights included in source distribution.
+
+## Independent network inspection
+
+Open **Cross-team check** on the public workspace. Read the destination and select **Allow one inspection**. The app opens the read-only bridge of [Agent Customs](https://montbaga.github.io/agent-customs/), a separate project discovered on the [Connections Map](https://worldwideagenticweb.org/connections-map/). It reads the action catalog and calls inspect_agent_network with a fixed public network URL and deep set to false. This path requires no model key. A normal browser connection exposes network metadata to that site.
+
+The button never passes case records, user preferences, chat content or keys. A result must match the requested network and protocol. The displayed fingerprint and checks are the peer’s report. They do not authorize operations, certify conformance or establish that the organizer has indexed a connection. An unavailable peer leaves the core application usable. Provider-backed chat is separate and optional.
+
+To verify, observe the Network panel in a fresh browser. Open the disclosure without accepting, then accept once. Expect one bridge page load and the timestamped report. Block the peer and repeat to check the unavailable state. Do not enter personal information.
+The inspected target is https://tejaswinivasu.github.io/ClearAuth/caredesk. The peer is distinct from PolicyLens and PharmaLink, which supply the synthetic records.
+
+## Guided review
+
+On CareDesk, select **Start no-key tour**. Follow the five prompts for Mira. Restore inventory and policy v1 when done. In **Data sharing and review receipt**, download a snapshot. Recompute SHA-256 over the UTF-8 bytes of JSON.stringify(receipt.snapshot) in saved property order. This is a local consistency check, not a digital signature or evidence of clinical approval.

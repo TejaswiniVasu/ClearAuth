@@ -469,3 +469,51 @@ a:focus-visible {
     font-size: 13px;
   }
 }
+
+.guided {
+  padding: 20px 24px;
+  margin: 16px 0;
+  border: 1px solid #9ad3ce;
+  background: #effdf9;
+  border-radius: 18px;
+  color: #134b49;
+}
+.guided .line,
+.guided .cluster {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.guided progress {
+  width: 100%;
+  height: 7px;
+  accent-color: #087966;
+}
+.guided a {
+  color: #115e56;
+  font-weight: 700;
+}
+.guided details {
+  margin-top: 14px;
+}
+.guided summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.guided output {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 13px monospace;
+  margin-top: 8px;
+}
+#workspace[aria-busy="true"]::before {
+  content: "Checking policy and stock…";
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  z-index: 99;
+  background: #133d40;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 14px;
+}

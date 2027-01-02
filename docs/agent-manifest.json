@@ -21,6 +21,7 @@
     "mock": false
   },
   "allowed_peers": [
+    "https://montbaga.github.io",
     "https://tejaswinivasu.github.io"
   ],
   "peer_policy": {
